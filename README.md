@@ -1,6 +1,26 @@
 # kv-store
 
-A small in-memory key-value store, built from scratch in Node.js, inspired by Redis. It supports TTL-based expiry, LRU eviction, crash-safe persistence via an append-only log, and is exposed over a simple HTTP API.
+A small in-memory key-value store, built from scratch in Node.js, inspired by Redis. I built it to understand how systems like Redis actually work under the hood — eviction policies, write-ahead logging, background maintenance — rather than just using them as black boxes.
+
+It supports TTL-based expiry, LRU eviction, crash-safe persistence via an append-only log, and is exposed over a simple HTTP API.
+
+## Quick start
+
+```bash
+node server.js
+curl -X PUT localhost:4000/session -d '{"value":"abc123","ttlMs":5000}'
+curl localhost:4000/session
+```
+
+## How this was built
+
+The store was grown in five deliberate stages, each one runnable and demoable on its own (see `demo*.js`):
+
+1. **Core store + TTL** (`demo.js`) — basic `set`/`get`/`del` on top of a `Map`, plus optional per-key expiry, checked lazily on read.
+2. **LRU eviction** (`demo-lru.js`) — a capacity limit; once full, the least-recently-used key is evicted to make room, using `Map`'s insertion-order guarantee to track recency.
+3. **Persistence** (`demo-persist.js`) — the full store is saved to disk on every change and reloaded on startup, so data survives a process restart.
+4. **HTTP server** (`server.js`) — the store is exposed over the network (GET/PUT/DELETE) instead of only being usable from in-process code.
+5. **Append-only log + compaction** (`demo-aof.js`) — replaced "rewrite everything on every write" with an append-only log (O(1) writes) plus periodic compaction into a snapshot, mirroring how Redis's AOF works. Two background timers in `server.js` (`compact()` every 30s, `sweepExpired()` every 5s) handle log cleanup and proactive expiry independently of whether the store is being actively used.
 
 ## Features
 
