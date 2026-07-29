@@ -1,4 +1,4 @@
-# kv-store
+# tiny redis
 
 A small in-memory key-value store, built from scratch in Node.js, inspired by Redis. I built it to understand how systems like Redis actually work under the hood — eviction policies, write-ahead logging, background maintenance — rather than just using them as black boxes.
 
