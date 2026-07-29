@@ -1,4 +1,4 @@
-# kv-store
+# tiny redis
 
 A small in-memory key-value store, built from scratch in Node.js, inspired by Redis. It supports TTL-based expiry, LRU eviction, crash-safe persistence via an append-only log, and is exposed over a simple HTTP API.
 
