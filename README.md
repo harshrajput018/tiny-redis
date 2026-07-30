@@ -4,6 +4,12 @@ A small in-memory key-value store, built from scratch in Node.js, inspired by Re
 
 It supports TTL-based expiry, LRU eviction, crash-safe persistence via an append-only log, and is exposed over a simple HTTP API.
 
+## Live dashboard
+
+![dashboard demo](docs/dashboard-demo.gif)
+
+Run `node server.js` and open `http://localhost:4000` — a browser dashboard where you can set keys with a TTL and watch them count down and expire in real time, see LRU eviction happen when the store is full, and delete keys manually. No code reading required to understand what the store actually does.
+
 ## Quick start
 
 ```bash

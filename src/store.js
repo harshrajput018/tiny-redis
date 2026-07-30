@@ -105,6 +105,18 @@ class KVStore {
     return this.data.size;
   }
 
+  entries() {
+    const now = Date.now();
+    const result = [];
+
+    for (const [key, entry] of this.data) {
+      if (entry.expiresAt !== null && now > entry.expiresAt) continue;
+      result.push({ key, value: entry.value, expiresAt: entry.expiresAt });
+    }
+
+    return result;
+  }
+
   sweepExpired() {
     const now = Date.now();
     let removed = 0;

@@ -1,5 +1,6 @@
 const http = require('http');
 const path = require('path');
+const fs = require('fs');
 const KVStore = require('./src/store');
 
 const store = new KVStore(100, path.join(__dirname, 'data.json'));
@@ -16,6 +17,19 @@ function readBody(req) {
 }
 
 const server = http.createServer(async (req, res) => {
+  if (req.method === 'GET' && req.url === '/') {
+    const html = fs.readFileSync(path.join(__dirname, 'public', 'dashboard.html'));
+    res.writeHead(200, { 'Content-Type': 'text/html' }).end(html);
+    return;
+  }
+
+  if (req.method === 'GET' && req.url === '/api/keys') {
+    res.writeHead(200, { 'Content-Type': 'application/json' }).end(
+      JSON.stringify({ capacity: store.capacity, entries: store.entries() })
+    );
+    return;
+  }
+
   const key = decodeURIComponent(req.url.slice(1)); // strip leading "/"
 
   if (!key) {
