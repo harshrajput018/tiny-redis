@@ -2,7 +2,7 @@
 
 A small in-memory key-value store built from scratch in Node.js — TTL expiry, LRU eviction, crash-safe persistence, and a live dashboard.
 
-**[Live demo →](#)** &nbsp;·&nbsp; Run locally: `node server.js` then open `http://localhost:4000`
+**[Live demo →](https://tiny-redis.onrender.com)** *(free hosting — may take ~30s to wake up on first visit)* &nbsp;·&nbsp; Run locally: `node server.js` then open `http://localhost:4000`
 
 ![dashboard demo](docs/dashboard-demo.gif)
 
