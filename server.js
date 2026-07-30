@@ -64,7 +64,7 @@ const server = http.createServer(async (req, res) => {
   res.writeHead(405).end(JSON.stringify({ error: 'method not allowed' }));
 });
 
-const PORT = 4000;
+const PORT = process.env.PORT || 4000;
 server.listen(PORT, () => {
   console.log(`kv-store server listening on http://localhost:${PORT}`);
 });
